@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>NREMT Quiz</title>
-<meta name="description" content="A free, open-source NREMT practice quiz for EMT students. Questions across all five exam domains with an explanation on every answer.">
+<meta name="description" content="A free, open-source NREMT practice quiz for EMT students. All five exam domains, a memory hook on every answer, and the classic EMS mnemonics.">
 <meta name="theme-color" content="#0a1016">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230a1016'/%3E%3Cpath d='M12 5v14M5 12h14' stroke='%234fe3cf' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,49 +17,71 @@
   }
   *{box-sizing:border-box;min-width:0}
   body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--disp);
-    background-image:radial-gradient(circle at 50% -10%,rgba(79,227,207,.07),transparent 55%);min-height:100vh}
-  .wrap{max-width:780px;margin:0 auto;padding:clamp(16px,4vw,32px) clamp(14px,4vw,26px) 80px}
-  header.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
-  h1{font-size:clamp(1.5rem,4vw,2rem);font-weight:600;letter-spacing:-.02em;margin:0;display:flex;align-items:center;gap:10px}
-  h1 svg{width:28px;height:28px;color:var(--cyan)}
-  .seg{display:inline-flex;background:var(--panel2);border:1px solid var(--line);padding:3px;border-radius:10px;gap:3px}
-  .seg button{appearance:none;border:0;background:transparent;color:var(--dim);font:600 .85rem var(--mono);text-transform:uppercase;letter-spacing:.04em;padding:8px 14px;border-radius:7px;cursor:pointer}
+    background-image:radial-gradient(900px 420px at 50% -8%,rgba(79,227,207,.09),transparent 70%);min-height:100vh}
+  .wrap{max-width:800px;margin:0 auto;padding:clamp(16px,4vw,32px) clamp(14px,4vw,26px) 90px}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  h1{font-size:clamp(1.5rem,4vw,2rem);font-weight:700;letter-spacing:-.03em;margin:0;display:flex;align-items:center;gap:11px}
+  h1 svg{width:30px;height:30px;color:var(--cyan);filter:drop-shadow(0 0 10px rgba(79,227,207,.4))}
+  .sub{color:var(--dim);font-size:.95rem;margin:0 0 20px}
+  .seg{display:inline-flex;background:var(--panel2);border:1px solid var(--line);padding:3px;border-radius:11px;gap:3px}
+  .seg button{appearance:none;border:0;background:transparent;color:var(--dim);font:600 .82rem var(--mono);text-transform:uppercase;letter-spacing:.04em;padding:8px 13px;border-radius:8px;cursor:pointer;transition:.12s}
   .seg button[aria-pressed=true]{background:var(--cyan);color:#04120f}
-  .cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-  .cat{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--dim);font:600 .85rem var(--disp);padding:7px 13px;border-radius:999px;cursor:pointer}
-  .cat[aria-pressed=true]{background:var(--cyan);border-color:var(--cyan);color:#04120f}
-  .scoreline{display:flex;gap:18px;font-family:var(--mono);font-size:.85rem;color:var(--dim);margin-bottom:16px;flex-wrap:wrap}
+  .cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .cat{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--dim);font:600 .85rem var(--disp);padding:7px 14px;border-radius:999px;cursor:pointer;transition:.12s}
+  .cat .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
+  .scoreline{display:flex;align-items:center;gap:16px;font-family:var(--mono);font-size:.85rem;color:var(--dim);margin-bottom:8px;flex-wrap:wrap}
   .scoreline b{color:var(--cyan);font-weight:600}
-  .tag{display:inline-block;font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--cyan);background:var(--panel2);border:1px solid var(--line);padding:3px 9px;border-radius:999px;margin-bottom:12px}
-  .q{font-size:1.2rem;font-weight:600;margin:0 0 16px;line-height:1.4}
-  .opts{display:flex;flex-direction:column;gap:10px}
-  .opt{appearance:none;text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 1rem var(--disp);padding:14px 16px;border-radius:12px;cursor:pointer;display:flex;gap:12px;align-items:flex-start;transition:border-color .15s,background .15s}
-  .opt .ltr{font-family:var(--mono);font-weight:600;color:var(--dim);flex:none}
-  .opt:hover:not(:disabled){border-color:var(--cyan)}
+  .acc{height:6px;border-radius:99px;background:var(--panel2);overflow:hidden;margin-bottom:20px}
+  .acc i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--lime));border-radius:99px;transition:width .4s}
+  .tag{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;padding:5px 11px;border-radius:999px;border:1px solid;margin-bottom:14px}
+  .q{font-size:1.22rem;font-weight:600;margin:0 0 18px;line-height:1.42}
+  .opts{display:flex;flex-direction:column;gap:11px}
+  .opt{appearance:none;text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 1rem var(--disp);padding:0;border-radius:13px;cursor:pointer;display:flex;align-items:stretch;overflow:hidden;transition:border-color .14s,transform .05s}
+  .opt .ltr{font-family:var(--mono);font-weight:600;color:var(--dim);background:var(--panel2);display:flex;align-items:center;justify-content:center;width:46px;flex:none;border-right:1px solid var(--line);transition:.14s}
+  .opt .txt{padding:14px 16px}
+  .opt:hover:not(:disabled){border-color:var(--cyan);transform:translateY(-1px)}
+  .opt:hover:not(:disabled) .ltr{color:var(--cyan)}
   .opt:disabled{cursor:default}
-  .opt.correct{border-color:var(--lime);background:rgba(155,236,90,.12)}
-  .opt.correct .ltr{color:var(--lime)}
-  .opt.wrong{border-color:var(--red);background:rgba(255,90,77,.12)}
-  .opt.wrong .ltr{color:var(--red)}
-  .opt.dim{opacity:.5}
-  .verdict{margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
-  .verdict-h{padding:14px 18px;font-weight:600;display:flex;align-items:center;gap:10px}
-  .verdict.good .verdict-h{color:var(--lime)}
-  .verdict.bad .verdict-h{color:var(--red)}
+  .opt.correct{border-color:var(--lime);background:rgba(155,236,90,.1)}
+  .opt.correct .ltr{background:var(--lime);color:#06210f}
+  .opt.wrong{border-color:var(--red);background:rgba(255,90,77,.1)}
+  .opt.wrong .ltr{background:var(--red);color:#2a0906}
+  .opt.dim{opacity:.45}
+  .verdict{margin-top:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+  .verdict-h{padding:15px 18px;font-weight:700;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+  .verdict-h .badge{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.9rem}
+  .verdict.good .verdict-h{color:var(--lime)} .verdict.good .badge{background:var(--lime);color:#06210f}
+  .verdict.bad .verdict-h{color:var(--red)} .verdict.bad .badge{background:var(--red);color:#2a0906}
   .verdict-b{padding:0 18px 18px}
-  .why{font-size:.98rem;color:var(--ink)}
+  .why{font-size:.98rem;color:var(--ink);margin:0}
   .why b{color:var(--cyan)}
-  .next{appearance:none;border:0;background:var(--cyan);color:#04120f;font:700 1rem var(--disp);padding:13px 22px;border-radius:12px;cursor:pointer;margin-top:16px}
+  .tip{display:flex;gap:11px;margin-top:14px;padding:13px 15px;background:rgba(245,180,69,.1);border:1px solid rgba(245,180,69,.28);border-left:4px solid var(--amber);border-radius:10px;font-size:.95rem}
+  .tip .ic{flex:none;font-size:1.1rem;line-height:1.3}
+  .tip b{display:block;font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--amber);margin-bottom:3px}
+  .next{appearance:none;border:0;background:var(--cyan);color:#04120f;font:700 1rem var(--disp);padding:13px 24px;border-radius:12px;cursor:pointer;margin-top:18px}
   .next:active{transform:translateY(1px)}
   .studylist{display:flex;flex-direction:column;gap:14px}
-  .scard{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:16px 18px}
-  .scard .q{font-size:1.05rem;margin-bottom:10px}
-  .scard .ans{color:var(--lime);font-weight:600;margin:0 0 8px}
+  .scard{border:1px solid var(--line);border-radius:15px;background:var(--panel);padding:16px 18px;border-left:4px solid var(--line)}
+  .scard .q{font-size:1.05rem;margin-bottom:11px}
+  .scard .ans{display:flex;gap:8px;color:var(--lime);font-weight:600;margin:0 0 9px}
   .scard .why{font-size:.94rem;color:var(--dim)}
   .scard .why b{color:var(--cyan)}
-  .shead{font-family:var(--mono);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--cyan);margin:22px 0 2px}
+  .scard .tip{margin-top:12px}
+  .shead{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:.82rem;text-transform:uppercase;letter-spacing:.07em;margin:24px 0 2px}
+  .shead .dot{width:9px;height:9px;border-radius:50%}
   .shead:first-child{margin-top:0}
-  footer{margin-top:40px;text-align:center;font-family:var(--mono);font-size:.78rem;color:var(--dim);line-height:1.7}
+  /* mnemonics */
+  .mcard{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden;margin-bottom:14px}
+  .mcard-h{display:flex;align-items:baseline;gap:12px;padding:16px 18px;background:var(--panel2);border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .mcard-h .word{font-family:var(--mono);font-size:1.5rem;font-weight:600;color:var(--cyan);letter-spacing:.02em}
+  .mcard-h .for{color:var(--dim);font-size:.92rem}
+  .mrows{padding:6px 18px 14px}
+  .mrow{display:flex;gap:14px;padding:10px 0;border-top:1px solid var(--line);align-items:baseline}
+  .mrow:first-child{border-top:0}
+  .mrow .k{font-family:var(--mono);font-weight:600;color:var(--amber);min-width:34px;font-size:1.05rem}
+  .mrow .v b{color:var(--ink)}
+  .mrow .v{color:var(--dim)}
+  footer{margin-top:44px;text-align:center;font-family:var(--mono);font-size:.78rem;color:var(--dim);line-height:1.7}
   footer a{color:var(--cyan)}
   .disclaimer{margin-top:10px;font-size:.72rem}
 </style>
@@ -67,21 +89,24 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <h1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>NREMT Quiz</h1>
+    <h1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 3 10 2-5h4"/></svg>NREMT Quiz</h1>
     <div class="seg" role="tablist">
       <button type="button" id="m-quiz" aria-pressed="true">Quiz</button>
       <button type="button" id="m-study" aria-pressed="false">Study</button>
+      <button type="button" id="m-mem" aria-pressed="false">Memory</button>
     </div>
   </header>
+  <p class="sub">Study for the EMT exam. A memory hook on every answer.</p>
 
   <div class="cats" id="cats"></div>
 
   <section id="quiz">
     <div class="scoreline">
       <span>Score <b id="sc-right">0</b>/<span id="sc-total">0</span></span>
-      <span>Streak <b id="sc-streak">0</b></span>
+      <span>Streak <b id="sc-streak">0</b> 🔥</span>
       <span id="sc-pct"></span>
     </div>
+    <div class="acc"><i id="acc-bar"></i></div>
     <span class="tag" id="q-cat"></span>
     <p class="q" id="q-text"></p>
     <div class="opts" id="q-opts"></div>
@@ -92,107 +117,137 @@
     <div class="studylist" id="study-list"></div>
   </section>
 
+  <section id="memory" hidden>
+    <p class="sub" style="margin-top:-6px">The mnemonics EMS runs on. Learn these cold and half the exam falls into place.</p>
+    <div id="mem-list"></div>
+  </section>
+
   <footer>
     <div>A free study tool. Open source, works offline, nothing is tracked.</div>
-    <div class="disclaimer">Practice questions for learning, written to NREMT/EMT standards. Always follow your instructor, protocols, and medical direction.</div>
+    <div class="disclaimer">Practice questions for learning, written to NREMT / EMT standards. Always follow your instructor, protocols, and medical direction.</div>
   </footer>
 </div>
 
 <script>
 {
   const $ = id => document.getElementById(id);
-  const CATS = { all: "All", air: "Airway", cardiac: "Cardiology", trauma: "Trauma", medical: "Medical / OB", ops: "Operations" };
+  const DOMAIN = {
+    air:     { name:"Airway",      color:"#4fe3cf" },
+    cardiac: { name:"Cardiology",  color:"#ff5a4d" },
+    trauma:  { name:"Trauma",      color:"#f5b445" },
+    medical: { name:"Medical / OB",color:"#b08bff" },
+    ops:     { name:"Operations",  color:"#5aa8ff" }
+  };
+  const CATS = { all:{ name:"All", color:"#4fe3cf" }, ...DOMAIN };
 
-  // bank: { cat, q, opts:[...], a:index, why }
+  // bank: { cat, q, opts:[...], a:index, why, tip }
   const BANK = [
     // ---- Airway, Respiration, Ventilation ----
-    { cat:"air", q:"You are ventilating an adult in respiratory arrest who still has a pulse. What rate do you use?", opts:["1 breath every 3 seconds","1 breath every 6 seconds","1 breath every 10 seconds","1 breath every 15 seconds"], a:1, why:"About <b>10 breaths a minute</b>, one every 5 to 6 seconds. Faster causes gastric distention and drops cardiac output." },
-    { cat:"air", q:"Which finding is an absolute contraindication to a nasopharyngeal airway (NPA)?", opts:["The patient is unresponsive","An intact gag reflex","Suspected basilar skull fracture","Nasal congestion"], a:2, why:"With a <b>basilar skull fracture</b>, an NPA can pass through the fracture into the cranial vault. A gag reflex actually makes the NPA a good choice." },
-    { cat:"air", q:"An oropharyngeal airway (OPA) should NOT be used when the patient has:", opts:["No gag reflex","A gag reflex","A clenched jaw from trauma","Snoring respirations"], a:1, why:"An OPA in a patient with a <b>gag reflex</b> causes vomiting and aspiration. Use it only on the deeply unresponsive with no gag." },
-    { cat:"air", q:"Normal respiratory rate for a resting adult is:", opts:["6 to 10 per minute","12 to 20 per minute","20 to 30 per minute","30 to 40 per minute"], a:1, why:"<b>12 to 20</b> for adults. Count it, don't eyeball it, and watch depth and effort too." },
-    { cat:"air", q:"An adult is choking but coughing forcefully and can speak. Your first action?", opts:["Abdominal thrusts","Back blows","Encourage them to keep coughing","Blind finger sweep"], a:2, why:"A forceful cough means a <b>mild (partial) obstruction</b>. Their own cough moves more air than you can. Act only if it becomes severe (silent, can't breathe)." },
-    { cat:"air", q:"Correct oxygen flow rate for a non-rebreather mask is:", opts:["2 to 6 L/min","6 to 10 L/min","10 to 15 L/min","15 to 25 L/min"], a:2, why:"<b>10 to 15 L/min</b>, enough to keep the reservoir bag inflated so the patient gets a high oxygen concentration." },
-    { cat:"air", q:"Each suctioning attempt in an adult should last no longer than:", opts:["5 seconds","10 seconds","15 seconds","30 seconds"], a:2, why:"<b>15 seconds</b> max. You remove oxygen while you suction, so suction on the way out, then re-oxygenate." },
-    { cat:"air", q:"Agonal (gasping) respirations in an unresponsive adult should be treated as:", opts:["Adequate breathing","A sign of improvement","Not breathing","A reason to withhold care"], a:2, why:"Agonal gasps are <b>not effective breathing</b>. If there's no pulse, start CPR; if there's a pulse, ventilate." },
-    { cat:"air", q:"Which is a sign of INADEQUATE breathing that requires assisted ventilation?", opts:["Rate of 16 with good chest rise","Speaking in full sentences","Rate of 6 with shallow, labored effort","Pink, warm skin"], a:2, why:"A slow rate with <b>shallow effort</b> (poor tidal volume) means inadequate minute ventilation. Assist with a BVM." },
-    { cat:"air", q:"A nasal cannula should be run at a flow rate of:", opts:["1 to 6 L/min","6 to 10 L/min","10 to 15 L/min","15 to 20 L/min"], a:0, why:"<b>1 to 6 L/min</b>. Above that it dries the nares without much added benefit; step up to a mask instead." },
+    { cat:"air", q:"You are ventilating an adult in respiratory arrest who still has a pulse. What rate do you use?", opts:["1 breath every 3 seconds","1 breath every 6 seconds","1 breath every 10 seconds","1 breath every 15 seconds"], a:1, why:"About <b>10 breaths a minute</b>, one every 5 to 6 seconds. Faster causes gastric distention and drops cardiac output.", tip:"One breath every 6 seconds, say \"squeeze, two-one-thousand, three-one-thousand...\"" },
+    { cat:"air", q:"Which finding is an absolute contraindication to a nasopharyngeal airway (NPA)?", opts:["The patient is unresponsive","An intact gag reflex","Suspected basilar skull fracture","Nasal congestion"], a:2, why:"With a <b>basilar skull fracture</b>, an NPA can pass through the fracture into the cranial vault. A gag reflex actually makes the NPA a good choice.", tip:"Nothing in the nose with head or face trauma." },
+    { cat:"air", q:"An oropharyngeal airway (OPA) should NOT be used when the patient has:", opts:["No gag reflex","A gag reflex","A clenched jaw from trauma","Snoring respirations"], a:1, why:"An OPA in a patient with a <b>gag reflex</b> causes vomiting and aspiration. Use it only on the deeply unresponsive with no gag.", tip:"No gag, OPA is a go. Gag present, it comes right back out." },
+    { cat:"air", q:"Normal respiratory rate for a resting adult is:", opts:["6 to 10 per minute","12 to 20 per minute","20 to 30 per minute","30 to 40 per minute"], a:1, why:"<b>12 to 20</b> for adults. Count it, don't eyeball it, and watch depth and effort too.", tip:"Twelve to twenty for a grown-up." },
+    { cat:"air", q:"An adult is choking but coughing forcefully and can speak. Your first action?", opts:["Abdominal thrusts","Back blows","Encourage them to keep coughing","Blind finger sweep"], a:2, why:"A forceful cough means a <b>mild (partial) obstruction</b>. Their own cough moves more air than you can. Act only if it becomes severe (silent, can't breathe).", tip:"Good cough, leave it be. No cough, no air, now you act." },
+    { cat:"air", q:"Correct oxygen flow rate for a non-rebreather mask is:", opts:["2 to 6 L/min","6 to 10 L/min","10 to 15 L/min","15 to 25 L/min"], a:2, why:"<b>10 to 15 L/min</b>, enough to keep the reservoir bag inflated so the patient gets a high oxygen concentration.", tip:"Keep the bag from collapsing: 10 to 15." },
+    { cat:"air", q:"Each suctioning attempt in an adult should last no longer than:", opts:["5 seconds","10 seconds","15 seconds","30 seconds"], a:2, why:"<b>15 seconds</b> max. You remove oxygen while you suction, so suction on the way out, then re-oxygenate.", tip:"Suction like you're holding your own breath: 15 seconds." },
+    { cat:"air", q:"Agonal (gasping) respirations in an unresponsive adult should be treated as:", opts:["Adequate breathing","A sign of improvement","Not breathing","A reason to withhold care"], a:2, why:"Agonal gasps are <b>not effective breathing</b>. If there's no pulse, start CPR; if there's a pulse, ventilate.", tip:"Gasping is not breathing." },
+    { cat:"air", q:"Which is a sign of INADEQUATE breathing that requires assisted ventilation?", opts:["Rate of 16 with good chest rise","Speaking in full sentences","Rate of 6 with shallow, labored effort","Pink, warm skin"], a:2, why:"A slow rate with <b>shallow effort</b> (poor tidal volume) means inadequate minute ventilation. Assist with a BVM.", tip:"Rate times depth. Slow and shallow means not enough air moving." },
+    { cat:"air", q:"A nasal cannula should be run at a flow rate of:", opts:["1 to 6 L/min","6 to 10 L/min","10 to 15 L/min","15 to 20 L/min"], a:0, why:"<b>1 to 6 L/min</b>. Above that it dries the nares without much added benefit; step up to a mask instead.", tip:"Cannula is low flow: 1 to 6." },
 
     // ---- Cardiology & Resuscitation ----
-    { cat:"cardiac", q:"Correct chest compression rate for an adult in cardiac arrest?", opts:["60 to 80 per minute","80 to 100 per minute","100 to 120 per minute","120 to 140 per minute"], a:2, why:"<b>100 to 120 per minute</b>. Too slow or too fast both lower the blood flow you generate." },
-    { cat:"cardiac", q:"How deep should adult chest compressions be?", opts:["About 1 inch","At least 2 inches (no more than 2.4)","At least 3 inches","As deep as possible"], a:1, why:"<b>At least 2 inches, up to about 2.4</b>. Allow full recoil between each one so the heart can refill." },
-    { cat:"cardiac", q:"Single-rescuer compression-to-ventilation ratio for an adult?", opts:["15:2","30:2","5:1","Continuous with no breaths"], a:1, why:"<b>30:2</b> for one rescuer on an adult. Minimize pauses in compressions." },
-    { cat:"cardiac", q:"Recommended aspirin dose for a conscious adult with suspected cardiac chest pain?", opts:["81 mg swallowed whole","160 to 324 mg chewed","650 mg swallowed","1000 mg chewed"], a:1, why:"<b>160 to 324 mg chewed</b> (often four 81 mg chewables). Chewing speeds absorption. Confirm no allergy and follow protocol." },
-    { cat:"cardiac", q:"An AED should be applied to a patient who is:", opts:["Unresponsive with a weak pulse","Unresponsive, not breathing, and pulseless","Having chest pain but awake","Seizing"], a:1, why:"An AED is for <b>cardiac arrest</b>: unresponsive, not breathing normally, no pulse. Never on someone with a pulse." },
-    { cat:"cardiac", q:"Immediately after an AED delivers a shock, you should:", opts:["Check a pulse for 30 seconds","Resume CPR starting with compressions","Analyze the rhythm again right away","Give two rescue breaths first"], a:1, why:"<b>Resume compressions immediately</b> for 2 minutes, then let the AED re-analyze. Pausing to pulse-check wastes perfusion time." },
-    { cat:"cardiac", q:"A patient has chest pain and a blood pressure of 86/58. Is nitroglycerin appropriate?", opts:["Yes, it always helps chest pain","No, the systolic pressure is too low","Yes, but only one dose","Only if they ask for it"], a:1, why:"<b>Hold nitro if systolic is below about 100 mmHg</b> (protocols vary 90 to 100). Nitro dilates vessels and can drop an already low pressure dangerously." },
-    { cat:"cardiac", q:"The two interventions most linked to survival from sudden cardiac arrest are:", opts:["Oxygen and aspirin","Early high-quality CPR and early defibrillation","Rapid transport and IV access","Airway suctioning and ventilation"], a:1, why:"<b>Early CPR and early defibrillation</b>. Everything else supports those two." },
-    { cat:"cardiac", q:"Why is full chest recoil between compressions important?", opts:["It rests the rescuer","It lets the heart refill with blood","It prevents rib fractures","It keeps the AED pads attached"], a:1, why:"Letting the chest fully recoil lets the <b>heart refill</b>, so the next compression has blood to push. Leaning on the chest ruins this." },
-    { cat:"cardiac", q:"Standard placement for adult AED pads is:", opts:["Both pads on the left chest","Upper right chest and lower left side","Center of the chest and the back","Both pads over the stomach"], a:1, why:"<b>Upper right (below the clavicle) and lower left (lateral, below the armpit)</b>, so the current crosses the heart." },
+    { cat:"cardiac", q:"Correct chest compression rate for an adult in cardiac arrest?", opts:["60 to 80 per minute","80 to 100 per minute","100 to 120 per minute","120 to 140 per minute"], a:2, why:"<b>100 to 120 per minute</b>. Too slow or too fast both lower the blood flow you generate.", tip:"Push to the beat of \"Stayin' Alive.\"" },
+    { cat:"cardiac", q:"How deep should adult chest compressions be?", opts:["About 1 inch","At least 2 inches (no more than 2.4)","At least 3 inches","As deep as possible"], a:1, why:"<b>At least 2 inches, up to about 2.4</b>. Allow full recoil between each one so the heart can refill.", tip:"At least 2, no more than 2.4, and let it rise all the way." },
+    { cat:"cardiac", q:"Single-rescuer compression-to-ventilation ratio for an adult?", opts:["15:2","30:2","5:1","Continuous with no breaths"], a:1, why:"<b>30:2</b> for one rescuer on an adult. Minimize pauses in compressions.", tip:"Thirty and two for an adult." },
+    { cat:"cardiac", q:"Recommended aspirin dose for a conscious adult with suspected cardiac chest pain?", opts:["81 mg swallowed whole","160 to 324 mg chewed","650 mg swallowed","1000 mg chewed"], a:1, why:"<b>160 to 324 mg chewed</b> (often four 81 mg chewables). Chewing speeds absorption. Confirm no allergy and follow protocol.", tip:"Chewable baby aspirin, chew to beat the clot." },
+    { cat:"cardiac", q:"An AED should be applied to a patient who is:", opts:["Unresponsive with a weak pulse","Unresponsive, not breathing, and pulseless","Having chest pain but awake","Seizing"], a:1, why:"An AED is for <b>cardiac arrest</b>: unresponsive, not breathing normally, no pulse. Never on someone with a pulse.", tip:"No pulse, not breathing, pads go on." },
+    { cat:"cardiac", q:"Immediately after an AED delivers a shock, you should:", opts:["Check a pulse for 30 seconds","Resume CPR starting with compressions","Analyze the rhythm again right away","Give two rescue breaths first"], a:1, why:"<b>Resume compressions immediately</b> for 2 minutes, then let the AED re-analyze. Pausing to pulse-check wastes perfusion time.", tip:"Shock, then straight back to compressions." },
+    { cat:"cardiac", q:"A patient has chest pain and a blood pressure of 86/58. Is nitroglycerin appropriate?", opts:["Yes, it always helps chest pain","No, the systolic pressure is too low","Yes, but only one dose","Only if they ask for it"], a:1, why:"<b>Hold nitro if systolic is below about 100 mmHg</b> (protocols vary 90 to 100). Nitro dilates vessels and can drop an already low pressure dangerously.", tip:"No nitro if the systolic's in the basement (under ~100)." },
+    { cat:"cardiac", q:"The two interventions most linked to survival from sudden cardiac arrest are:", opts:["Oxygen and aspirin","Early high-quality CPR and early defibrillation","Rapid transport and IV access","Airway suctioning and ventilation"], a:1, why:"<b>Early CPR and early defibrillation</b>. Everything else supports those two.", tip:"Hands and shocks save brains." },
+    { cat:"cardiac", q:"Why is full chest recoil between compressions important?", opts:["It rests the rescuer","It lets the heart refill with blood","It prevents rib fractures","It keeps the AED pads attached"], a:1, why:"Letting the chest fully recoil lets the <b>heart refill</b>, so the next compression has blood to push. Leaning on the chest ruins this.", tip:"Let it rise so the heart can fill." },
+    { cat:"cardiac", q:"Standard placement for adult AED pads is:", opts:["Both pads on the left chest","Upper right chest and lower left side","Center of the chest and the back","Both pads over the stomach"], a:1, why:"<b>Upper right (below the clavicle) and lower left (lateral, below the armpit)</b>, so the current crosses the heart.", tip:"Upper right, lower left, current across the heart." },
 
     // ---- Trauma ----
-    { cat:"trauma", q:"A trauma patient has bright red blood spurting from the thigh. Your first action?", opts:["High-flow oxygen","Direct pressure, then a tourniquet if needed","Splint the leg","Check a blood pressure"], a:1, why:"<b>Control life-threatening bleeding first.</b> Direct pressure, and go to a tourniquet fast if it won't stop. You can bleed out from a femoral wound in minutes." },
-    { cat:"trauma", q:"A tourniquet should be placed:", opts:["Directly over the wound","2 to 3 inches proximal to the wound, not over a joint","As far up the limb as possible, over a joint","Below the wound"], a:1, why:"<b>2 to 3 inches above the wound</b>, on a single bone, never over a joint. Tighten until the bleeding stops and note the time." },
-    { cat:"trauma", q:"Which is an EARLY sign of shock (hypoperfusion)?", opts:["Low blood pressure","Rapid pulse and anxiety","Unresponsiveness","Bradycardia"], a:1, why:"<b>Tachycardia, anxiety, and pale cool clammy skin</b> are early. A dropping blood pressure is a LATE, ominous sign in adults." },
-    { cat:"trauma", q:"General field treatment for shock includes all EXCEPT:", opts:["Control external bleeding","High-flow oxygen and keep the patient warm","Give oral fluids to drink","Rapid transport"], a:2, why:"<b>Nothing by mouth.</b> They may need surgery, and vomiting risks aspiration. Control bleeding, oxygen, warmth, position, and move." },
-    { cat:"trauma", q:"Flail chest is best described as:", opts:["One cracked rib","Two or more adjacent ribs broken in two or more places","A collapsed lung","Air in the chest cavity"], a:1, why:"<b>Two or more adjacent ribs each broken in two or more places</b>, creating a free segment that moves paradoxically (in on inhalation)." },
-    { cat:"trauma", q:"How do you manage an open (sucking) chest wound?", opts:["Pack it with gauze","Apply an occlusive dressing","Leave it open to air","Apply a tourniquet above it"], a:1, why:"An <b>occlusive dressing</b> (vented or taped on three sides per protocol) stops air being sucked in while letting trapped air escape." },
-    { cat:"trauma", q:"Late signs of a tension pneumothorax include:", opts:["Warm dry skin","JVD, absent breath sounds on one side, and severe dyspnea","Slow strong pulse","Improving breathing"], a:1, why:"Pressure builds in the chest: <b>JVD, one-sided absent breath sounds, severe respiratory distress</b>, and eventually tracheal deviation. It's a true emergency." },
-    { cat:"trauma", q:"You find a knife impaled in a patient's forearm. You should:", opts:["Remove it and apply pressure","Stabilize it in place and transport","Push it in further to stop bleeding","Wiggle it to check depth"], a:1, why:"<b>Stabilize an impaled object in place.</b> Removing it can cause worse bleeding and damage. Only exception is if it blocks the airway or CPR." },
-    { cat:"trauma", q:"For an abdominal evisceration (organs exposed), you should:", opts:["Push the organs back in","Cover with a moist sterile dressing","Apply dry gauze and tape tightly","Leave it uncovered"], a:1, why:"<b>Do not push organs back in.</b> Cover with a moist sterile dressing to keep them from drying out, then transport." },
-    { cat:"trauma", q:"A quick way to estimate the burned area is that the patient's palm equals about:", opts:["1% of body surface","5%","9%","18%"], a:0, why:"The <b>palm (with fingers) is about 1%</b> of total body surface area, handy for patchy burns. The rule of nines covers larger areas." },
+    { cat:"trauma", q:"A trauma patient has bright red blood spurting from the thigh. Your first action?", opts:["High-flow oxygen","Direct pressure, then a tourniquet if needed","Splint the leg","Check a blood pressure"], a:1, why:"<b>Control life-threatening bleeding first.</b> Direct pressure, and go to a tourniquet fast if it won't stop. You can bleed out from a femoral wound in minutes.", tip:"Stop the bleed first: pressure, then tourniquet." },
+    { cat:"trauma", q:"A tourniquet should be placed:", opts:["Directly over the wound","2 to 3 inches proximal to the wound, not over a joint","As far up the limb as possible, over a joint","Below the wound"], a:1, why:"<b>2 to 3 inches above the wound</b>, on a single bone, never over a joint. Tighten until the bleeding stops and note the time.", tip:"High and tight, 2 to 3 inches up, never on a joint. Write the time." },
+    { cat:"trauma", q:"Which is an EARLY sign of shock (hypoperfusion)?", opts:["Low blood pressure","Rapid pulse and anxiety","Unresponsiveness","Bradycardia"], a:1, why:"<b>Tachycardia, anxiety, and pale cool clammy skin</b> are early. A dropping blood pressure is a LATE, ominous sign in adults.", tip:"Fast pulse comes before low pressure. By the time BP drops, they're crashing." },
+    { cat:"trauma", q:"General field treatment for shock includes all EXCEPT:", opts:["Control external bleeding","High-flow oxygen and keep the patient warm","Give oral fluids to drink","Rapid transport"], a:2, why:"<b>Nothing by mouth.</b> They may need surgery, and vomiting risks aspiration. Control bleeding, oxygen, warmth, position, and move.", tip:"Shock patients get nothing by mouth." },
+    { cat:"trauma", q:"Flail chest is best described as:", opts:["One cracked rib","Two or more adjacent ribs broken in two or more places","A collapsed lung","Air in the chest cavity"], a:1, why:"<b>Two or more adjacent ribs each broken in two or more places</b>, creating a free segment that moves paradoxically (in on inhalation).", tip:"Two ribs, two breaks each, moving the wrong way." },
+    { cat:"trauma", q:"How do you manage an open (sucking) chest wound?", opts:["Pack it with gauze","Apply an occlusive dressing","Leave it open to air","Apply a tourniquet above it"], a:1, why:"An <b>occlusive dressing</b> (vented or taped on three sides per protocol) stops air being sucked in while letting trapped air escape.", tip:"Seal a sucking chest wound with an occlusive dressing." },
+    { cat:"trauma", q:"Late signs of a tension pneumothorax include:", opts:["Warm dry skin","JVD, absent breath sounds on one side, and severe dyspnea","Slow strong pulse","Improving breathing"], a:1, why:"Pressure builds in the chest: <b>JVD, one-sided absent breath sounds, severe respiratory distress</b>, and eventually tracheal deviation. It's a true emergency.", tip:"JVD plus one quiet lung plus crashing equals tension." },
+    { cat:"trauma", q:"You find a knife impaled in a patient's forearm. You should:", opts:["Remove it and apply pressure","Stabilize it in place and transport","Push it in further to stop bleeding","Wiggle it to check depth"], a:1, why:"<b>Stabilize an impaled object in place.</b> Removing it can cause worse bleeding and damage. Only exception is if it blocks the airway or CPR.", tip:"Stabilize, don't pull." },
+    { cat:"trauma", q:"For an abdominal evisceration (organs exposed), you should:", opts:["Push the organs back in","Cover with a moist sterile dressing","Apply dry gauze and tape tightly","Leave it uncovered"], a:1, why:"<b>Do not push organs back in.</b> Cover with a moist sterile dressing to keep them from drying out, then transport.", tip:"Moist and covered, never shoved back in." },
+    { cat:"trauma", q:"A quick way to estimate the burned area is that the patient's palm equals about:", opts:["1% of body surface","5%","9%","18%"], a:0, why:"The <b>palm (with fingers) is about 1%</b> of total body surface area, handy for patchy burns. The rule of nines covers larger areas.", tip:"Their palm is about 1 percent." },
 
     // ---- Medical / OB-GYN ----
-    { cat:"medical", q:"An epinephrine auto-injector is indicated for:", opts:["Any allergic rash","Anaphylaxis with respiratory distress or hypotension","A simple fainting episode","Chest pain"], a:1, why:"Epi is for <b>anaphylaxis</b>: a severe allergic reaction with airway swelling, trouble breathing, or shock. Adult dose is 0.3 mg IM." },
-    { cat:"medical", q:"Which scale is used to quickly screen for a stroke?", opts:["Glasgow Coma Scale","Cincinnati Prehospital Stroke Scale","APGAR score","Rule of nines"], a:1, why:"The <b>Cincinnati</b> scale checks facial droop, arm drift, and speech. Any one abnormal raises strong suspicion for stroke." },
-    { cat:"medical", q:"The single most important piece of history in a suspected stroke is:", opts:["The patient's age","The time they were last known well","Their blood pressure","Family history"], a:1, why:"<b>Time of onset / last known well</b> drives whether clot-busting treatment is still an option. Get it and relay it." },
-    { cat:"medical", q:"Oral glucose is appropriate for a patient who is:", opts:["Unconscious with suspected low sugar","Conscious, suspected hypoglycemia, and able to swallow","Having a seizure","Vomiting"], a:1, why:"Only give oral glucose to someone <b>awake enough to swallow and protect their airway</b>. An unresponsive patient risks aspiration." },
-    { cat:"medical", q:"A known diabetic is unresponsive and cannot swallow. You should NOT:", opts:["Manage the airway","Give oral glucose","Check blood glucose if trained","Transport rapidly"], a:1, why:"<b>Never put oral glucose in an unresponsive patient's mouth.</b> It can be aspirated. Protect the airway and transport; glucagon may be given per protocol." },
-    { cat:"medical", q:"A patient prescribed an albuterol inhaler is having an asthma attack. You can:", opts:["Give them aspirin","Assist them with their metered-dose inhaler","Tell them to hold their breath","Only give oxygen"], a:1, why:"You can <b>assist with the patient's own prescribed inhaler</b> per protocol and medical direction, along with oxygen." },
-    { cat:"medical", q:"Nitroglycerin is contraindicated if the patient has recently taken:", opts:["An antibiotic","An erectile dysfunction drug like sildenafil","An antacid","A multivitamin"], a:1, why:"Combining nitro with <b>sildenafil (Viagra) or similar</b> can cause severe, dangerous hypotension. Always ask." },
-    { cat:"medical", q:"During assessment of a pregnant patient in labor, crowning means:", opts:["Labor is hours away","Delivery is imminent, prepare to deliver on scene","You should hold the baby's head back","The patient needs to walk"], a:1, why:"<b>Crowning</b> (the head visible at the opening) means birth is happening now. Prepare to deliver where you are and support the head, don't pull." },
-    { cat:"medical", q:"A seizure that lasts more than 5 minutes, or repeats without the patient waking up, is called:", opts:["A febrile seizure","Status epilepticus","A simple partial seizure","Syncope"], a:1, why:"<b>Status epilepticus</b> is a true emergency. Protect the airway, give oxygen, and transport rapidly." },
-    { cat:"medical", q:"A typical normal fasting blood glucose range is about:", opts:["20 to 40 mg/dL","70 to 110 mg/dL","150 to 200 mg/dL","Over 250 mg/dL"], a:1, why:"Roughly <b>70 to 110 mg/dL</b>. Below about 70 is hypoglycemia; sustained highs point to hyperglycemia / diabetes." },
+    { cat:"medical", q:"An epinephrine auto-injector is indicated for:", opts:["Any allergic rash","Anaphylaxis with respiratory distress or hypotension","A simple fainting episode","Chest pain"], a:1, why:"Epi is for <b>anaphylaxis</b>: a severe allergic reaction with airway swelling, trouble breathing, or shock. Adult dose is 0.3 mg IM.", tip:"Epi for the airway and the pressure: 0.3 mg in the outer thigh." },
+    { cat:"medical", q:"Which scale is used to quickly screen for a stroke?", opts:["Glasgow Coma Scale","Cincinnati Prehospital Stroke Scale","APGAR score","Rule of nines"], a:1, why:"The <b>Cincinnati</b> scale checks facial droop, arm drift, and speech. Any one abnormal raises strong suspicion for stroke.", tip:"Think FAST: Face, Arm, Speech, Time." },
+    { cat:"medical", q:"The single most important piece of history in a suspected stroke is:", opts:["The patient's age","The time they were last known well","Their blood pressure","Family history"], a:1, why:"<b>Time of onset / last known well</b> drives whether clot-busting treatment is still an option. Get it and relay it.", tip:"Last known well is the magic number. Ask it, write it, call it in." },
+    { cat:"medical", q:"Oral glucose is appropriate for a patient who is:", opts:["Unconscious with suspected low sugar","Conscious, suspected hypoglycemia, and able to swallow","Having a seizure","Vomiting"], a:1, why:"Only give oral glucose to someone <b>awake enough to swallow and protect their airway</b>. An unresponsive patient risks aspiration.", tip:"Awake and can swallow, or nothing by mouth." },
+    { cat:"medical", q:"A known diabetic is unresponsive and cannot swallow. You should NOT:", opts:["Manage the airway","Give oral glucose","Check blood glucose if trained","Transport rapidly"], a:1, why:"<b>Never put oral glucose in an unresponsive patient's mouth.</b> It can be aspirated. Protect the airway and transport; glucagon may be given per protocol.", tip:"No sugar in the cheek of someone who can't swallow." },
+    { cat:"medical", q:"A patient prescribed an albuterol inhaler is having an asthma attack. You can:", opts:["Give them aspirin","Assist them with their metered-dose inhaler","Tell them to hold their breath","Only give oxygen"], a:1, why:"You can <b>assist with the patient's own prescribed inhaler</b> per protocol and medical direction, along with oxygen.", tip:"You can help with their own rescue inhaler." },
+    { cat:"medical", q:"Nitroglycerin is contraindicated if the patient has recently taken:", opts:["An antibiotic","An erectile dysfunction drug like sildenafil","An antacid","A multivitamin"], a:1, why:"Combining nitro with <b>sildenafil (Viagra) or similar</b> can cause severe, dangerous hypotension. Always ask.", tip:"No nitro after the little blue pill." },
+    { cat:"medical", q:"During assessment of a pregnant patient in labor, crowning means:", opts:["Labor is hours away","Delivery is imminent, prepare to deliver on scene","You should hold the baby's head back","The patient needs to walk"], a:1, why:"<b>Crowning</b> (the head visible at the opening) means birth is happening now. Prepare to deliver where you are and support the head, don't pull.", tip:"Crowning means it's go time. Deliver on scene." },
+    { cat:"medical", q:"A seizure that lasts more than 5 minutes, or repeats without the patient waking up, is called:", opts:["A febrile seizure","Status epilepticus","A simple partial seizure","Syncope"], a:1, why:"<b>Status epilepticus</b> is a true emergency. Protect the airway, give oxygen, and transport rapidly.", tip:"Over 5 minutes, or no waking up between, is status: an emergency." },
+    { cat:"medical", q:"A typical normal fasting blood glucose range is about:", opts:["20 to 40 mg/dL","70 to 110 mg/dL","150 to 200 mg/dL","Over 250 mg/dL"], a:1, why:"Roughly <b>70 to 110 mg/dL</b>. Below about 70 is hypoglycemia; sustained highs point to hyperglycemia / diabetes.", tip:"Under 70 is low." },
 
     // ---- EMS Operations ----
-    { cat:"ops", q:"At every emergency scene, your first priority is:", opts:["Patient's airway","Scene safety and size-up","Taking a blood pressure","Calling for backup"], a:1, why:"<b>Scene safety first, always.</b> You can't help anyone if you become a second patient. Size up hazards, number of patients, and resources." },
-    { cat:"ops", q:"In START triage, a patient who can get up and walk to you is tagged:", opts:["Immediate (red)","Delayed (yellow)","Minor / walking wounded (green)","Deceased (black)"], a:2, why:"Able to walk means <b>minor (green)</b>. START sorts by who needs care most urgently so resources go to the salvageable critical patients first." },
-    { cat:"ops", q:"Standard precautions (BSI) at a bleeding call include, at minimum:", opts:["Gloves only after you're dirty","Gloves and eye protection","A full hazmat suit","Nothing if the patient looks healthy"], a:1, why:"<b>Gloves and eye protection</b> at a minimum, more for splash risk. You treat every patient's body fluids as potentially infectious." },
-    { cat:"ops", q:"Under the Incident Command System, overall authority at a scene rests with the:", opts:["Senior paramedic","Incident Commander","Fire chief only","First unit's driver"], a:1, why:"The <b>Incident Commander</b> runs the scene under ICS, coordinating all the responding agencies and resources." },
-    { cat:"ops", q:"You may stop CPR once you are already providing it when:", opts:["Five minutes have passed","Care is transferred to an equal or higher provider, a valid DNR is presented, or you are physically unable to continue","The family asks you to keep trying","You feel tired"], a:1, why:"Stop only for a <b>valid reason</b>: patient recovers, higher care takes over, a physician directs it, a valid DNR, or you are truly unable to continue." },
-    { cat:"ops", q:"Implied consent applies when:", opts:["The patient signs a form","The patient is unresponsive and needs emergency care","A bystander agrees for them","The patient is a minor with a parent present"], a:1, why:"<b>Implied consent</b> assumes a reasonable unresponsive person would want life-saving care they cannot consent to in the moment." },
-    { cat:"ops", q:"Abandonment is best defined as:", opts:["Arriving late to a call","Ending care without transferring the patient to an equal or higher level of care","A patient refusing treatment","Transporting to the wrong hospital"], a:1, why:"<b>Abandonment</b> is leaving a patient you've started caring for without handing them off to someone of equal or higher training." },
-    { cat:"ops", q:"A competent adult who understands the risks refuses all care. You should:", opts:["Restrain and transport them anyway","Respect the refusal, clearly explain the risks, and document it","Call the police to force transport","Just leave without a word"], a:1, why:"A <b>competent, informed adult has the right to refuse.</b> Make sure they understand the risks, encourage care, document thoroughly, and tell them to call back if they change their mind." },
-    { cat:"ops", q:"The main purpose of a primary assessment is to:", opts:["Get a full medical history","Find and treat immediate life threats","Record vital sign trends","Fill out the run report"], a:1, why:"The primary assessment finds and fixes <b>immediate threats to life</b> (airway, breathing, circulation, major bleeding) before anything else." },
-    { cat:"ops", q:"When moving a patient, you protect your back by:", opts:["Bending at the waist","Keeping the weight close and lifting with your legs","Twisting as you lift","Lifting as fast as possible"], a:1, why:"<b>Lift with your legs, keep the load close, back straight, no twisting.</b> Good body mechanics keep you in service instead of injured." }
+    { cat:"ops", q:"At every emergency scene, your first priority is:", opts:["Patient's airway","Scene safety and size-up","Taking a blood pressure","Calling for backup"], a:1, why:"<b>Scene safety first, always.</b> You can't help anyone if you become a second patient. Size up hazards, number of patients, and resources.", tip:"Scene safe first, every single time. Don't become patient number two." },
+    { cat:"ops", q:"In START triage, a patient who can get up and walk to you is tagged:", opts:["Immediate (red)","Delayed (yellow)","Minor / walking wounded (green)","Deceased (black)"], a:2, why:"Able to walk means <b>minor (green)</b>. START sorts by who needs care most urgently so resources go to the salvageable critical patients first.", tip:"If they can walk to you, they're green." },
+    { cat:"ops", q:"Standard precautions (BSI) at a bleeding call include, at minimum:", opts:["Gloves only after you're dirty","Gloves and eye protection","A full hazmat suit","Nothing if the patient looks healthy"], a:1, why:"<b>Gloves and eye protection</b> at a minimum, more for splash risk. You treat every patient's body fluids as potentially infectious.", tip:"Gloves and eyes, minimum. Treat every fluid as infectious." },
+    { cat:"ops", q:"Under the Incident Command System, overall authority at a scene rests with the:", opts:["Senior paramedic","Incident Commander","Fire chief only","First unit's driver"], a:1, why:"The <b>Incident Commander</b> runs the scene under ICS, coordinating all the responding agencies and resources.", tip:"The Incident Commander owns the scene." },
+    { cat:"ops", q:"You may stop CPR once you are already providing it when:", opts:["Five minutes have passed","Care is transferred to an equal or higher provider, a valid DNR is presented, or you are physically unable to continue","The family asks you to keep trying","You feel tired"], a:1, why:"Stop only for a <b>valid reason</b>: patient recovers, higher care takes over, a physician directs it, a valid DNR, or you are truly unable to continue.", tip:"Stop only for a real reason: handoff, recovery, DNR, or you physically can't." },
+    { cat:"ops", q:"Implied consent applies when:", opts:["The patient signs a form","The patient is unresponsive and needs emergency care","A bystander agrees for them","The patient is a minor with a parent present"], a:1, why:"<b>Implied consent</b> assumes a reasonable unresponsive person would want life-saving care they cannot consent to in the moment.", tip:"Unconscious equals an implied yes." },
+    { cat:"ops", q:"Abandonment is best defined as:", opts:["Arriving late to a call","Ending care without transferring the patient to an equal or higher level of care","A patient refusing treatment","Transporting to the wrong hospital"], a:1, why:"<b>Abandonment</b> is leaving a patient you've started caring for without handing them off to someone of equal or higher training.", tip:"Leaving without a proper handoff is abandonment." },
+    { cat:"ops", q:"A competent adult who understands the risks refuses all care. You should:", opts:["Restrain and transport them anyway","Respect the refusal, clearly explain the risks, and document it","Call the police to force transport","Just leave without a word"], a:1, why:"A <b>competent, informed adult has the right to refuse.</b> Make sure they understand the risks, encourage care, document thoroughly, and tell them to call back if they change their mind.", tip:"A competent adult can say no. Inform, document, leave the door open." },
+    { cat:"ops", q:"The main purpose of a primary assessment is to:", opts:["Get a full medical history","Find and treat immediate life threats","Record vital sign trends","Fill out the run report"], a:1, why:"The primary assessment finds and fixes <b>immediate threats to life</b> (airway, breathing, circulation, major bleeding) before anything else.", tip:"Primary = find what's killing them right now." },
+    { cat:"ops", q:"When moving a patient, you protect your back by:", opts:["Bending at the waist","Keeping the weight close and lifting with your legs","Twisting as you lift","Lifting as fast as possible"], a:1, why:"<b>Lift with your legs, keep the load close, back straight, no twisting.</b> Good body mechanics keep you in service instead of injured.", tip:"Lift with the legs, load close, no twist." }
+  ];
+
+  const MNEMONICS = [
+    { word:"SAMPLE", for:"patient history", rows:[["S","<b>Signs & symptoms</b> — what you see and what they feel"],["A","<b>Allergies</b> — meds, foods, environment"],["M","<b>Medications</b> — what they take, including OTC"],["P","<b>Past history</b> — relevant medical history"],["L","<b>Last oral intake</b> — food and drink"],["E","<b>Events</b> — what led up to this"]] },
+    { word:"OPQRST", for:"pain / symptom assessment", rows:[["O","<b>Onset</b> — what were you doing when it started?"],["P","<b>Provocation</b> — what makes it better or worse?"],["Q","<b>Quality</b> — sharp, dull, crushing, burning?"],["R","<b>Region / Radiation</b> — where is it, does it move?"],["S","<b>Severity</b> — rate it 0 to 10"],["T","<b>Time</b> — how long, constant or coming and going?"]] },
+    { word:"AVPU", for:"level of responsiveness", rows:[["A","<b>Alert</b> — awake and oriented"],["V","<b>Verbal</b> — responds to your voice"],["P","<b>Painful</b> — responds only to pain"],["U","<b>Unresponsive</b> — no response at all"]] },
+    { word:"DCAP-BTLS", for:"what to look and feel for in trauma", rows:[["D","<b>Deformities</b>"],["C","<b>Contusions</b> (bruises)"],["A","<b>Abrasions</b> (scrapes)"],["P","<b>Punctures</b> / penetrations"],["B","<b>Burns</b>"],["T","<b>Tenderness</b>"],["L","<b>Lacerations</b> (cuts)"],["S","<b>Swelling</b>"]] },
+    { word:"FAST", for:"spotting a stroke", rows:[["F","<b>Face</b> — does one side droop when they smile?"],["A","<b>Arms</b> — does one drift down when both are raised?"],["S","<b>Speech</b> — slurred or strange?"],["T","<b>Time</b> — note onset and move fast"]] },
+    { word:"APGAR", for:"scoring a newborn (at 1 and 5 min)", rows:[["A","<b>Appearance</b> — skin color"],["P","<b>Pulse</b> — heart rate"],["G","<b>Grimace</b> — reflex / irritability"],["A","<b>Activity</b> — muscle tone"],["R","<b>Respiration</b> — effort of breathing"]] },
+    { word:"PEARL", for:"checking the pupils", rows:[["P E","<b>Pupils Equal</b>"],["A R","<b>And Round</b>"],["L","<b>reactive to Light</b> — they should shrink to light"]] },
+    { word:"Rule of 9s", for:"adult burn surface area", rows:[["9%","Head and neck"],["9%","Each arm"],["18%","Each leg"],["18%","Front of torso"],["18%","Back of torso"],["1%","Groin · (or use the palm ≈ 1% for patchy burns)"]] }
   ];
 
   let cat = "all", answer = 0, answered = false, right = 0, total = 0, streak = 0, curIdx = -1;
   const inCat = () => cat === "all" ? BANK.map((_, i) => i) : BANK.map((_, i) => i).filter(i => BANK[i].cat === cat);
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const col = c => (CATS[c] || CATS.all).color;
 
   function renderCats(){
-    $("cats").innerHTML = Object.entries(CATS).map(([k, n]) => `<button type="button" class="cat" data-c="${k}" aria-pressed="${k === cat}">${n}</button>`).join("");
+    $("cats").innerHTML = Object.entries(CATS).map(([k, o]) => {
+      const on = k === cat, c = o.color;
+      const style = on ? `background:${c};border-color:${c};color:#061018` : `color:${c}`;
+      return `<button type="button" class="cat" data-c="${k}" aria-pressed="${on}" style="${style}"><span class="dot" style="background:${on ? '#061018' : c}"></span>${o.name}</button>`;
+    }).join("");
   }
   $("cats").addEventListener("click", e => {
     const b = e.target.closest(".cat"); if (!b) return;
     cat = b.dataset.c; renderCats();
-    if (!$("quiz").hidden) newQuestion(); else buildStudy();
+    if (!$("quiz").hidden) newQuestion(); else if (!$("study").hidden) buildStudy();
   });
 
   const LETTERS = ["A", "B", "C", "D", "E"];
+  function tipHTML(t){ return t ? `<div class="tip"><span class="ic">💡</span><div><b>Remember</b>${t}</div></div>` : ""; }
+
   function newQuestion(){
     answered = false;
     const pool = inCat();
     let idx = pool[Math.floor(Math.random() * pool.length)];
-    if (pool.length > 1) { let guard = 0; while (idx === curIdx && guard++ < 8) idx = pool[Math.floor(Math.random() * pool.length)]; }
+    if (pool.length > 1) { let g = 0; while (idx === curIdx && g++ < 8) idx = pool[Math.floor(Math.random() * pool.length)]; }
     curIdx = idx;
-    const item = BANK[idx];
-    // shuffle options, track correct
+    const item = BANK[idx], c = col(item.cat);
     const order = shuffle(item.opts.map((_, i) => i));
     answer = order.indexOf(item.a);
-    $("q-cat").textContent = CATS[item.cat];
+    $("q-cat").style.cssText = `color:${c};background:color-mix(in srgb,${c} 15%,transparent);border-color:color-mix(in srgb,${c} 40%,transparent)`;
+    $("q-cat").innerHTML = `<span class="dot" style="width:7px;height:7px;border-radius:50%;background:${c}"></span>${DOMAIN[item.cat].name}`;
     $("q-text").textContent = item.q;
-    $("q-opts").innerHTML = order.map((oi, pos) => `<button type="button" class="opt" data-pos="${pos}"><span class="ltr">${LETTERS[pos]}</span><span>${item.opts[oi]}</span></button>`).join("");
+    $("q-opts").innerHTML = order.map((oi, pos) => `<button type="button" class="opt" data-pos="${pos}"><span class="ltr">${LETTERS[pos]}</span><span class="txt">${item.opts[oi]}</span></button>`).join("");
     $("q-verdict").innerHTML = "";
   }
   $("q-opts").addEventListener("click", e => {
@@ -207,38 +262,51 @@
       else o.classList.add("dim");
     });
     $("sc-right").textContent = right; $("sc-total").textContent = total; $("sc-streak").textContent = streak;
-    $("sc-pct").textContent = total ? Math.round(right / total * 100) + "%" : "";
+    const pct = total ? Math.round(right / total * 100) : 0;
+    $("sc-pct").textContent = total ? pct + "%" : ""; $("acc-bar").style.width = pct + "%";
     const item = BANK[curIdx];
     $("q-verdict").innerHTML = `<div class="verdict ${ok ? "good" : "bad"}">
-      <div class="verdict-h">${ok ? "✓ Correct" : "✗ Not quite"}</div>
-      <div class="verdict-b"><p class="why">${item.why}</p><button type="button" class="next" id="q-next">Next question →</button></div></div>`;
+      <div class="verdict-h"><span class="badge">${ok ? "✓" : "✕"}</span>${ok ? "Correct" : "Not quite"}</div>
+      <div class="verdict-b"><p class="why">${item.why}</p>${tipHTML(item.tip)}<button type="button" class="next" id="q-next">Next question →</button></div></div>`;
     $("q-next").addEventListener("click", newQuestion);
     $("q-next").focus();
   });
 
   function buildStudy(){
     const pool = inCat();
-    const order = cat === "all" ? Object.keys(CATS).filter(k => k !== "all") : [cat];
+    const order = cat === "all" ? Object.keys(DOMAIN) : [cat];
     let html = "";
     for (const c of order) {
-      const items = pool.filter(i => BANK[i].cat === c);
-      if (!items.length) continue;
-      html += `<div class="shead">${CATS[c]}</div>`;
-      html += items.map(i => { const it = BANK[i]; return `<div class="scard"><p class="q">${it.q}</p><p class="ans">✓ ${it.opts[it.a]}</p><p class="why">${it.why}</p></div>`; }).join("");
+      const items = pool.filter(i => BANK[i].cat === c); if (!items.length) continue;
+      const cc = DOMAIN[c].color;
+      html += `<div class="shead" style="color:${cc}"><span class="dot" style="background:${cc}"></span>${DOMAIN[c].name}</div>`;
+      html += items.map(i => { const it = BANK[i]; return `<div class="scard" style="border-left-color:${cc}"><p class="q">${it.q}</p><p class="ans"><span>✓</span>${it.opts[it.a]}</p><p class="why">${it.why}</p>${tipHTML(it.tip)}</div>`; }).join("");
     }
     $("study-list").innerHTML = html;
   }
 
+  function buildMemory(){
+    $("mem-list").innerHTML = MNEMONICS.map(m => `<div class="mcard">
+      <div class="mcard-h"><span class="word">${m.word}</span><span class="for">for ${m.for}</span></div>
+      <div class="mrows">${m.rows.map(([k, v]) => `<div class="mrow"><span class="k">${k}</span><span class="v">${v}</span></div>`).join("")}</div>
+    </div>`).join("");
+  }
+
+  let memBuilt = false;
   function setMode(m){
-    const quiz = m === "quiz";
-    $("m-quiz").setAttribute("aria-pressed", String(quiz));
-    $("m-study").setAttribute("aria-pressed", String(!quiz));
-    $("quiz").hidden = !quiz; $("study").hidden = quiz;
-    if (quiz) { if (curIdx < 0) newQuestion(); } else buildStudy();
+    $("m-quiz").setAttribute("aria-pressed", String(m === "quiz"));
+    $("m-study").setAttribute("aria-pressed", String(m === "study"));
+    $("m-mem").setAttribute("aria-pressed", String(m === "mem"));
+    $("quiz").hidden = m !== "quiz"; $("study").hidden = m !== "study"; $("memory").hidden = m !== "mem";
+    $("cats").style.display = m === "mem" ? "none" : "flex";
+    if (m === "quiz" && curIdx < 0) newQuestion();
+    if (m === "study") buildStudy();
+    if (m === "mem" && !memBuilt) { buildMemory(); memBuilt = true; }
     window.scrollTo(0, 0);
   }
   $("m-quiz").addEventListener("click", () => setMode("quiz"));
   $("m-study").addEventListener("click", () => setMode("study"));
+  $("m-mem").addEventListener("click", () => setMode("mem"));
 
   renderCats();
   newQuestion();
