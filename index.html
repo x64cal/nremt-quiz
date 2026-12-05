@@ -26,6 +26,10 @@
   .seg{display:inline-flex;background:var(--panel2);border:1px solid var(--line);padding:3px;border-radius:11px;gap:3px}
   .seg button{appearance:none;border:0;background:transparent;color:var(--dim);font:600 .82rem var(--mono);text-transform:uppercase;letter-spacing:.04em;padding:8px 13px;border-radius:8px;cursor:pointer;transition:.12s}
   .seg button[aria-pressed=true]{background:var(--cyan);color:#04120f}
+  .levelbar{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:12px}
+  .levelbar .lbl{font-family:var(--mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);margin-right:3px}
+  .lvl{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--dim);font:600 .78rem var(--mono);text-transform:uppercase;letter-spacing:.03em;padding:6px 13px;border-radius:999px;cursor:pointer;transition:.12s}
+  .lvl[aria-pressed="true"]{background:var(--cyan);border-color:var(--cyan);color:#061018}
   .cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
   .cat{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--dim);font:600 .85rem var(--disp);padding:7px 14px;border-radius:999px;cursor:pointer;transition:.12s}
   .cat .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
@@ -96,8 +100,9 @@
       <button type="button" id="m-mem" aria-pressed="false">Memory</button>
     </div>
   </header>
-  <p class="sub">Study for the EMT exam. A memory hook on every answer.</p>
+  <p class="sub">Study for the EMT and Paramedic exams. A memory hook on every answer.</p>
 
+  <div class="levelbar" id="levels"></div>
   <div class="cats" id="cats"></div>
 
   <section id="quiz">
@@ -262,7 +267,33 @@
     { cat:"ops", q:"The secondary assessment is best described as:", opts:["Finding immediate life threats","A more detailed head-to-toe exam and history after life threats are handled","The radio report","Cleaning the truck"], a:1, why:"After the primary assessment handles life threats, the <b>secondary assessment</b> is the detailed <b>head-to-toe exam, vitals, and history</b>.", tip:"Primary finds the killers. Secondary fills in the details." },
     { cat:"ops", q:"When several rescuers lift a patient together, the command to lift should come from:", opts:["Everyone at once","One designated person coordinating the lift","The patient","Nobody"], a:1, why:"<b>One person calls the lift</b> so everyone moves together. Coordinated lifts prevent dropped patients and hurt backs.", tip:"One voice calls the lift." },
     { cat:"ops", q:"On a highway crash, the ambulance is best positioned:", opts:["Downhill past the scene","Angled to shield the scene (fend-off), upstream of traffic, lights on","In the fast lane","Facing the patients"], a:1, why:"Park to <b>shield the working area</b> from oncoming traffic (a 'fend-off' angle), upstream of the scene, lights on. Scene safety protects you and the patient.", tip:"Use the rig as a shield, angled against traffic." },
-    { cat:"ops", q:"If you're exposed to a patient's blood, your first steps are to:", opts:["Ignore it and keep working","Wash the area, report it, and follow your exposure plan","Leave the scene immediately","Take antibiotics on your own"], a:1, why:"<b>Wash, report, and follow your agency's exposure control plan.</b> Early reporting gets you evaluated and treated if needed.", tip:"Exposed? Wash it, report it, follow the plan." }
+    { cat:"ops", q:"If you're exposed to a patient's blood, your first steps are to:", opts:["Ignore it and keep working","Wash the area, report it, and follow your exposure plan","Leave the scene immediately","Take antibiotics on your own"], a:1, why:"<b>Wash, report, and follow your agency's exposure control plan.</b> Early reporting gets you evaluated and treated if needed.", tip:"Exposed? Wash it, report it, follow the plan." },
+    // --- Paramedic / ALS level ---
+    { cat:"cardiac", q:"[Medic] A stable patient is in a regular narrow-complex SVT and vagal maneuvers failed. First-line drug is:", opts:["Adenosine 6 mg rapid IV push","Amiodarone 300 mg","Atropine 1 mg","Epinephrine 1 mg"], a:0, why:"<b>Adenosine 6 mg</b> rapid IV push with an immediate flush is first-line for stable SVT after vagal maneuvers. Repeat at 12 mg if needed.", tip:"Stable SVT: vagal, then adenosine 6, then 12.", level:"medic" },
+    { cat:"cardiac", q:"[Medic] In adult cardiac arrest, epinephrine is dosed:", opts:["1 mg IV/IO every 3–5 minutes","0.5 mg IV once","3 mg IV every minute","Only in asystole"], a:0, why:"<b>Epi 1 mg IV/IO every 3–5 minutes</b> in any arrest rhythm. In VF/pVT it goes in after the second shock; in asystole/PEA, as soon as you have access.", tip:"Epi 1 mg every 3–5, every arrest.", level:"medic" },
+    { cat:"cardiac", q:"[Medic] For shock-refractory VF/pulseless VT, the antiarrhythmic of choice is:", opts:["Amiodarone 300 mg IV/IO","Adenosine 6 mg","Atropine 1 mg","Dopamine drip"], a:0, why:"<b>Amiodarone 300 mg IV/IO</b> first dose, then 150 mg. Lidocaine is the alternative. Given after shocks and epi aren't converting it.", tip:"Shock-resistant VF: amiodarone 300.", level:"medic" },
+    { cat:"cardiac", q:"[Medic] A 12-lead shows ST elevation in leads II, III, and aVF. This is an:", opts:["Inferior wall MI","Anterior wall MI","Lateral wall MI","Septal MI"], a:0, why:"<b>II, III, aVF are the inferior leads</b> (usually the right coronary artery). Watch for bradycardia and be cautious with nitro if there's right-ventricular involvement or hypotension.", tip:"II, III, aVF = inferior, think RCA.", level:"medic" },
+    { cat:"cardiac", q:"[Medic] The atropine dose for symptomatic bradycardia is:", opts:["1 mg IV every 3–5 min, max 3 mg","0.5 mg IV once","2 mg IV every minute","0.1 mg IV"], a:0, why:"<b>Atropine 1 mg IV every 3–5 minutes, to a max of 3 mg</b>. If it doesn't work, move to transcutaneous pacing or a dopamine/epinephrine infusion.", tip:"Symptomatic brady: atropine 1 mg, max 3.", level:"medic" },
+    { cat:"air", q:"[Medic] The most reliable confirmation of correct ET tube placement is:", opts:["Continuous waveform capnography","Watching the chest rise","Misting in the tube","Pulse oximetry"], a:0, why:"<b>Continuous waveform capnography (ETCO2)</b> confirms placement and keeps monitoring it. Everything else can fool you.", tip:"Confirm the tube with waveform ETCO2.", level:"medic" },
+    { cat:"air", q:"[Medic] During CPR, an ETCO2 that stays under 10 mmHg suggests:", opts:["Poor-quality compressions","Return of circulation","Good perfusion","Overventilation only"], a:0, why:"<b>ETCO2 under 10 mmHg during CPR means poor perfusion</b>, so improve compression quality. A sudden jump toward normal (35–40) can signal ROSC.", tip:"ETCO2 under 10 in CPR: push harder.", level:"medic" },
+    { cat:"air", q:"[Medic] After a good waveform, ETCO2 suddenly flatlines to near zero. Most likely:", opts:["The tube came out, or circulation was lost","The tube is perfectly placed","The patient is overventilated","Normal capnography"], a:0, why:"A sudden <b>flatline ETCO2</b> means a dislodged/esophageal tube or loss of circulation. Check the tube and check a pulse.", tip:"ETCO2 flatlines: tube's out or pulse is gone.", level:"medic" },
+    { cat:"air", q:"[Medic] The best induction agent for RSI in a hypotensive trauma patient is often:", opts:["Ketamine","Propofol","Midazolam alone","Fentanyl alone"], a:0, why:"<b>Ketamine</b> tends to support blood pressure (and bronchodilates), making it a good choice in shock or asthma. Propofol can drop pressure hard.", tip:"Shocky RSI: reach for ketamine.", level:"medic" },
+    { cat:"air", q:"[Medic] The traditional site for needle decompression of a tension pneumothorax is:", opts:["2nd intercostal space, midclavicular line","4th rib, sternal border","Over the sternum","7th intercostal space, posterior"], a:0, why:"Classic site is the <b>2nd intercostal space, midclavicular line</b>, over the top of the 3rd rib. Many services now also teach the 5th ICS, anterior axillary line.", tip:"Tension pneumo: 2nd space midclav (or 5th AAL).", level:"medic" },
+    { cat:"medical", q:"[Medic] First-line treatment for anaphylaxis is:", opts:["Epinephrine 0.3–0.5 mg IM (1:1,000)","Diphenhydramine IV","Albuterol nebulizer","Epinephrine 1:10,000 IV push"], a:0, why:"<b>Epinephrine IM</b> in the lateral thigh is first and most important. Antihistamines, steroids, and fluids come after.", tip:"Anaphylaxis: epi IM first, everything else later.", level:"medic" },
+    { cat:"medical", q:"[Medic] The first-line drug class for a patient in status epilepticus is:", opts:["Benzodiazepines","Beta blockers","Opioids","Antibiotics"], a:0, why:"<b>Benzodiazepines</b> stop the seizure, IM midazolam or IV lorazepam/diazepam. Check the glucose too.", tip:"Active seizure: think benzo.", level:"medic" },
+    { cat:"medical", q:"[Medic] A patient has a glucose of 40 with altered mental status and an IV is established. Give:", opts:["IV dextrose (D10/D50)","Oral glucose gel","Insulin","Nothing, just transport"], a:0, why:"<b>IV dextrose</b> for symptomatic hypoglycemia (glucagon IM if there's no line). Never put oral glucose in someone who can't protect their airway.", tip:"Low sugar with a line: push dextrose.", level:"medic" },
+    { cat:"medical", q:"[Medic] The classic triad of opioid toxicity is:", opts:["Pinpoint pupils, respiratory depression, decreased LOC","Dilated pupils, fast breathing, agitation","Fever, rash, high blood pressure","Bradycardia, dry skin, seizures"], a:0, why:"<b>Miosis (pinpoint pupils), hypoventilation, and CNS depression.</b> Support ventilations and give naloxone.", tip:"Pinpoint + slow breathing + out of it = opioids.", level:"medic" },
+    { cat:"medical", q:"[Medic] Flumazenil reverses benzodiazepines, but is used cautiously because it can:", opts:["Trigger seizures in dependent or mixed-overdose patients","Raise blood sugar","Cause anaphylaxis every time","Reverse opioids too"], a:0, why:"<b>Flumazenil can precipitate seizures</b>, especially in chronic benzo users or mixed overdoses, so it's rarely used in the field. Naloxone is for opioids, not this.", tip:"Flumazenil: careful, it can cause seizures.", level:"medic" },
+    { cat:"trauma", q:"[Medic] Modern fluid resuscitation for uncontrolled hemorrhagic shock favors:", opts:["Permissive hypotension and blood products over crystalloid","Aggressive crystalloid to a normal blood pressure","No fluids at all","Vasopressors first"], a:0, why:"<b>Limit crystalloid, accept a lower pressure until bleeding is controlled, and give blood.</b> Over-resuscitation pops clots and worsens bleeding.", tip:"Bleeding trauma: easy on fluids, give blood.", level:"medic" },
+    { cat:"trauma", q:"[Medic] Tranexamic acid (TXA) helps a bleeding trauma patient by:", opts:["Stabilizing clots (antifibrinolytic)","Thinning the blood","Raising blood pressure directly","Sedating the patient"], a:0, why:"<b>TXA blocks clot breakdown</b> and works best given early (within about 3 hours) in significant hemorrhage.", tip:"TXA saves clots, give it early.", level:"medic" },
+    { cat:"trauma", q:"[Medic] JVD, hypotension, and muffled heart tones (Beck's triad) point to:", opts:["Cardiac tamponade","Tension pneumothorax","Simple pneumothorax","Flail chest"], a:0, why:"<b>Beck's triad = cardiac tamponade.</b> Tension pneumo also shows JVD and hypotension, but with absent lung sounds and possible tracheal deviation.", tip:"JVD + low BP + muffled tones = tamponade.", level:"medic" },
+    { cat:"trauma", q:"[Medic] The earliest reliable signs of shock, before hypotension, are:", opts:["Tachycardia and a narrowing pulse pressure","A dropping blood pressure","Bradycardia","Fever"], a:0, why:"<b>Blood pressure drops late.</b> A rising heart rate, anxiety, and a narrowing pulse pressure show up first.", tip:"Shock shows as a fast heart long before a low BP.", level:"medic" },
+    { cat:"trauma", q:"[Medic] On releasing a long-entrapped crush injury, a key ALS concern is:", opts:["Hyperkalemia and crush syndrome","Low blood sugar","Infection","Hypothermia only"], a:0, why:"<b>Crushed muscle dumps potassium and myoglobin on release</b>, so anticipate dysrhythmias and treat per protocol (fluids, sometimes calcium and bicarb).", tip:"Crush release: watch the potassium.", level:"medic" },
+    { cat:"ops", q:"[Medic] In START triage, a patient who isn't breathing even after you open the airway is tagged:", opts:["Black (expectant/deceased)","Red (immediate)","Yellow (delayed)","Green (minor)"], a:0, why:"In START, if repositioning the airway doesn't restore breathing, they're tagged <b>black (expectant)</b>.", tip:"No breathing after the airway's opened = black.", level:"medic" },
+    { cat:"ops", q:"[Medic] Under ICS/NIMS, the person with overall authority at an incident is the:", opts:["Incident Commander","Safety Officer","Triage Officer","Medical Director"], a:0, why:"The <b>Incident Commander</b> runs the whole incident under ICS/NIMS until command is formally transferred.", tip:"ICS: the IC runs the show.", level:"medic" },
+    { cat:"ops", q:"[Medic] A physician giving you orders live over the radio or phone is:", opts:["Online (direct) medical control","Offline medical control","A standing order","A protocol"], a:0, why:"<b>Online/direct</b> medical control is real-time orders from a physician. Offline is the protocols and standing orders written in advance.", tip:"Talking to the doc live = online medical control.", level:"medic" },
+    { cat:"ops", q:"[Medic] Before pushing any medication, you confirm the “rights,” which include:", opts:["Right patient, drug, dose, route, and time","Only the right dose","Only the right drug name","Only the right patient"], a:0, why:"The <b>medication rights</b> (patient, drug, dose, route, time, and documentation) are your last check against a dosing error.", tip:"Run the med rights every single time.", level:"medic" },
+    { cat:"ops", q:"[Medic] A skill in the paramedic (ALS) scope that an EMT (BLS) cannot do is:", opts:["Pushing IV medications and managing advanced airways","Taking a blood pressure","Applying a splint","Giving oxygen"], a:0, why:"<b>ALS scope</b> adds IV/IO medications, advanced airways, cardiac monitoring and cardiac drugs, beyond the BLS scope.", tip:"Medic = ALS: IVs, drugs, advanced airways.", level:"medic" }
   ];
 
   const MNEMONICS = [
@@ -276,11 +307,13 @@
     { word:"Rule of 9s", for:"adult burn surface area", rows:[["9%","Head and neck"],["9%","Each arm"],["18%","Each leg"],["18%","Front of torso"],["18%","Back of torso"],["1%","Groin · (or use the palm ≈ 1% for patchy burns)"]] }
   ];
 
-  let cat = "all", answer = 0, answered = false, right = 0, total = 0, streak = 0, curIdx = -1, queue = [];
+  let cat = "all", level = "emt", answer = 0, answered = false, right = 0, total = 0, streak = 0, curIdx = -1, queue = [];
+  const LEVELS = { emt: "EMT", medic: "Paramedic", all: "All levels" };
+  const lvlOf = i => BANK[i].level || "emt";
   const MKEY = "nremt_mastered_v1";
   const mastered = new Set((() => { try { return JSON.parse(localStorage.getItem(MKEY)) || []; } catch { return []; } })());
   const saveMastered = () => { try { localStorage.setItem(MKEY, JSON.stringify([...mastered])); } catch {} };
-  const inCat = () => cat === "all" ? BANK.map((_, i) => i) : BANK.map((_, i) => i).filter(i => BANK[i].cat === cat);
+  const inCat = () => BANK.map((_, i) => i).filter(i => (cat === "all" || BANK[i].cat === cat) && (level === "all" || lvlOf(i) === level));
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const col = c => (CATS[c] || CATS.all).color;
 
@@ -294,6 +327,17 @@
   $("cats").addEventListener("click", e => {
     const b = e.target.closest(".cat"); if (!b) return;
     cat = b.dataset.c; renderCats(); queue = [];
+    if (!$("quiz").hidden) newQuestion(); else if (!$("study").hidden) buildStudy();
+  });
+  function renderLevels(){
+    $("levels").innerHTML = `<span class="lbl">Level</span>` + Object.entries(LEVELS).map(([k, name]) => {
+      const on = k === level;
+      return `<button type="button" class="lvl" data-l="${k}" aria-pressed="${on}">${name}</button>`;
+    }).join("");
+  }
+  $("levels").addEventListener("click", e => {
+    const b = e.target.closest(".lvl"); if (!b) return;
+    level = b.dataset.l; renderLevels(); queue = [];
     if (!$("quiz").hidden) newQuestion(); else if (!$("study").hidden) buildStudy();
   });
 
@@ -396,6 +440,7 @@
     $("m-mem").setAttribute("aria-pressed", String(m === "mem"));
     $("quiz").hidden = m !== "quiz"; $("study").hidden = m !== "study"; $("memory").hidden = m !== "mem";
     $("cats").style.display = m === "mem" ? "none" : "flex";
+    $("levels").style.display = m === "mem" ? "none" : "flex";
     if (m === "quiz" && curIdx < 0) newQuestion();
     if (m === "study") buildStudy();
     if (m === "mem" && !memBuilt) { buildMemory(); memBuilt = true; }
@@ -405,6 +450,7 @@
   $("m-study").addEventListener("click", () => setMode("study"));
   $("m-mem").addEventListener("click", () => setMode("mem"));
 
+  renderLevels();
   renderCats();
   newQuestion();
 }

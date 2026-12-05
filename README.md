@@ -1,6 +1,6 @@
 # 🚑 NREMT Quiz
 
-A free, open-source practice quiz for the **NREMT** (EMT) exam. 🧠 Questions across all five exam domains, each with an explanation so you actually learn the *why*, not just the answer.
+A free, open-source practice quiz for the **NREMT** exam at both the **EMT and Paramedic (ALS)** levels. 🧠 Questions across all five exam domains, each with an explanation so you actually learn the *why*, not just the answer.
 
 ### ▶️ **[Open the live app](https://x64cal.github.io/nremt-quiz/)**
 
@@ -11,6 +11,7 @@ A free, open-source practice quiz for the **NREMT** (EMT) exam. 🧠 Questions a
 - 🎯 **Quiz mode** — random questions with shuffled answers, instant feedback, an explanation on every one, and a running score and streak.
 - 📚 **Study mode** — browse every question with its answer and explanation, grouped by topic.
 - 🗂️ **Filter by domain** — drill a single area or mix them all: Airway, Cardiology, Trauma, Medical / OB, and EMS Operations.
+- 🚑 **EMT or Paramedic level** — switch between BLS (EMT) questions, ALS (Paramedic) questions on drugs, 12-leads, ACLS and advanced airways, or mix both.
 
 ## 🩺 What it covers
 
