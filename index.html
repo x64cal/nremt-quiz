@@ -62,6 +62,16 @@
   .tip{display:flex;gap:11px;margin-top:14px;padding:13px 15px;background:rgba(245,180,69,.1);border:1px solid rgba(245,180,69,.28);border-left:4px solid var(--amber);border-radius:10px;font-size:.95rem}
   .tip .ic{flex:none;font-size:1.1rem;line-height:1.3}
   .tip b{display:block;font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--amber);margin-bottom:3px}
+  .phone{display:flex;justify-content:center;margin-top:16px}
+  .phone button{appearance:none;border:1px dashed var(--amber);background:rgba(245,180,69,.08);color:var(--amber);font:600 .9rem var(--disp);padding:10px 18px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .15s}
+  .phone button:hover:not(:disabled){background:rgba(245,180,69,.18)}
+  .phone button:disabled{opacity:.45;cursor:default;border-style:solid}
+  .hint{margin-top:14px;border:1px solid var(--amber);border-left-width:4px;border-radius:12px;background:var(--panel);padding:14px 16px;display:flex;gap:12px;align-items:flex-start;animation:hintin .25s ease}
+  @keyframes hintin{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+  .hint .ava{font-size:1.6rem;line-height:1;flex-shrink:0}
+  .hint .who{font-family:var(--mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--amber);margin:0 0 4px}
+  .hint .msg{font-size:.96rem;margin:0}
+  .hint .msg b{color:var(--amber)}
   .next{appearance:none;border:0;background:var(--cyan);color:#04120f;font:700 1rem var(--disp);padding:13px 24px;border-radius:12px;cursor:pointer;margin-top:18px}
   .next:active{transform:translateY(1px)}
   .studylist{display:flex;flex-direction:column;gap:14px}
@@ -117,6 +127,7 @@
     <span class="tag" id="q-cat"></span>
     <p class="q" id="q-text"></p>
     <div class="opts" id="q-opts"></div>
+    <div id="q-phone"></div>
     <div id="q-verdict"></div>
   </section>
 
@@ -331,7 +342,7 @@
     { word:"Rule of 9s", for:"adult burn surface area", rows:[["9%","Head and neck"],["9%","Each arm"],["18%","Each leg"],["18%","Front of torso"],["18%","Back of torso"],["1%","Groin · (or use the palm ≈ 1% for patchy burns)"]] }
   ];
 
-  let cat = "all", level = "emt", answer = 0, answered = false, right = 0, total = 0, streak = 0, curIdx = -1, queue = [];
+  let cat = "all", level = "emt", answer = 0, answered = false, right = 0, total = 0, streak = 0, curIdx = -1, queue = [], hintUsed = false;
   const LEVELS = { emt: "EMT", medic: "Paramedic", all: "All levels" };
   const lvlOf = i => BANK[i].level || "emt";
   const MKEY = "nremt_mastered_v1";
@@ -374,8 +385,16 @@
     $("sc-mastered").textContent = all.filter(i => mastered.has(i)).length;
     $("sc-pool").textContent = all.length;
   }
+  function callMedic(){
+    if (hintUsed || answered) return;
+    hintUsed = true;
+    const btn = $("q-call"); if (btn) { btn.disabled = true; btn.textContent = "📻 On the air"; }
+    const t = BANK[curIdx] && BANK[curIdx].tip;
+    if (t) $("q-phone").insertAdjacentHTML("beforeend",
+      `<div class="hint"><div class="ava">🚑</div><div><p class="who">Medic on the radio</p><p class="msg">${t}</p></div></div>`);
+  }
   function newQuestion(){
-    answered = false;
+    answered = false; hintUsed = false;
     // draw without replacement from the questions not yet mastered, so you don't
     // see one again until the rest of the deck has come up, and never once it's right
     if (queue.length === 0) {
@@ -393,6 +412,8 @@
     $("q-cat").innerHTML = `<span class="dot" style="width:7px;height:7px;border-radius:50%;background:${c}"></span>${DOMAIN[item.cat].name}`;
     $("q-text").textContent = item.q;
     $("q-opts").innerHTML = order.map((oi, pos) => `<button type="button" class="opt" data-pos="${pos}"><span class="ltr">${LETTERS[pos]}</span><span class="txt">${item.opts[oi]}</span></button>`).join("");
+    $("q-phone").innerHTML = `<div class="phone"><button type="button" id="q-call">📞 Phone a medic</button></div>`;
+    $("q-call").addEventListener("click", callMedic);
     $("q-verdict").innerHTML = "";
     syncProgress();
   }
@@ -400,7 +421,7 @@
     curIdx = -1;
     $("q-cat").style.cssText = ""; $("q-cat").innerHTML = "";
     $("q-text").textContent = "";
-    $("q-opts").innerHTML = "";
+    $("q-opts").innerHTML = ""; $("q-phone").innerHTML = "";
     const label = cat === "all" ? "the whole question bank" : DOMAIN[cat].name;
     $("q-verdict").innerHTML = `<div class="verdict good">
       <div class="verdict-h"><span class="badge">🎉</span>Deck cleared</div>
@@ -419,6 +440,7 @@
     answered = true; total++;
     const pos = Number(b.dataset.pos), ok = pos === answer;
     if (ok) { right++; streak++; mastered.add(curIdx); saveMastered(); } else streak = 0;
+    const call = $("q-call"); if (call && !hintUsed) call.disabled = true;
     document.querySelectorAll(".opt").forEach((o, i) => {
       o.disabled = true;
       if (i === answer) o.classList.add("correct");
