@@ -105,6 +105,8 @@
       <span>Score <b id="sc-right">0</b>/<span id="sc-total">0</span></span>
       <span>Streak <b id="sc-streak">0</b> 🔥</span>
       <span id="sc-pct"></span>
+      <span style="margin-left:auto">Mastered <b id="sc-mastered">0</b>/<span id="sc-pool">0</span></span>
+      <button type="button" id="q-reset" title="Clear mastered progress for this category" style="appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--dim);font:600 .7rem var(--mono);text-transform:uppercase;letter-spacing:.04em;padding:4px 10px;border-radius:999px;cursor:pointer">Reset</button>
     </div>
     <div class="acc"><i id="acc-bar"></i></div>
     <span class="tag" id="q-cat"></span>
@@ -274,7 +276,10 @@
     { word:"Rule of 9s", for:"adult burn surface area", rows:[["9%","Head and neck"],["9%","Each arm"],["18%","Each leg"],["18%","Front of torso"],["18%","Back of torso"],["1%","Groin · (or use the palm ≈ 1% for patchy burns)"]] }
   ];
 
-  let cat = "all", answer = 0, answered = false, right = 0, total = 0, streak = 0, curIdx = -1;
+  let cat = "all", answer = 0, answered = false, right = 0, total = 0, streak = 0, curIdx = -1, queue = [];
+  const MKEY = "nremt_mastered_v1";
+  const mastered = new Set((() => { try { return JSON.parse(localStorage.getItem(MKEY)) || []; } catch { return []; } })());
+  const saveMastered = () => { try { localStorage.setItem(MKEY, JSON.stringify([...mastered])); } catch {} };
   const inCat = () => cat === "all" ? BANK.map((_, i) => i) : BANK.map((_, i) => i).filter(i => BANK[i].cat === cat);
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const col = c => (CATS[c] || CATS.all).color;
@@ -288,18 +293,30 @@
   }
   $("cats").addEventListener("click", e => {
     const b = e.target.closest(".cat"); if (!b) return;
-    cat = b.dataset.c; renderCats();
+    cat = b.dataset.c; renderCats(); queue = [];
     if (!$("quiz").hidden) newQuestion(); else if (!$("study").hidden) buildStudy();
   });
 
   const LETTERS = ["A", "B", "C", "D", "E"];
   function tipHTML(t){ return t ? `<div class="tip"><span class="ic">💡</span><div><b>Remember</b>${t}</div></div>` : ""; }
 
+  const remainingPool = () => inCat().filter(i => !mastered.has(i));
+  function syncProgress(){
+    const all = inCat();
+    $("sc-mastered").textContent = all.filter(i => mastered.has(i)).length;
+    $("sc-pool").textContent = all.length;
+  }
   function newQuestion(){
     answered = false;
-    const pool = inCat();
-    let idx = pool[Math.floor(Math.random() * pool.length)];
-    if (pool.length > 1) { let g = 0; while (idx === curIdx && g++ < 8) idx = pool[Math.floor(Math.random() * pool.length)]; }
+    // draw without replacement from the questions not yet mastered, so you don't
+    // see one again until the rest of the deck has come up, and never once it's right
+    if (queue.length === 0) {
+      const rem = remainingPool();
+      if (rem.length === 0) { showCleared(); syncProgress(); return; }
+      queue = shuffle(rem.slice());
+      if (queue.length > 1 && queue[0] === curIdx) queue.push(queue.shift());
+    }
+    const idx = queue.shift();
     curIdx = idx;
     const item = BANK[idx], c = col(item.cat);
     const order = shuffle(item.opts.map((_, i) => i));
@@ -309,12 +326,31 @@
     $("q-text").textContent = item.q;
     $("q-opts").innerHTML = order.map((oi, pos) => `<button type="button" class="opt" data-pos="${pos}"><span class="ltr">${LETTERS[pos]}</span><span class="txt">${item.opts[oi]}</span></button>`).join("");
     $("q-verdict").innerHTML = "";
+    syncProgress();
   }
+  function showCleared(){
+    curIdx = -1;
+    $("q-cat").style.cssText = ""; $("q-cat").innerHTML = "";
+    $("q-text").textContent = "";
+    $("q-opts").innerHTML = "";
+    const label = cat === "all" ? "the whole question bank" : DOMAIN[cat].name;
+    $("q-verdict").innerHTML = `<div class="verdict good">
+      <div class="verdict-h"><span class="badge">🎉</span>Deck cleared</div>
+      <div class="verdict-b"><p class="why">You got every question in <b>${label}</b> right. That's the whole thing mastered. Reset to run it again, or switch categories up top.</p>
+      <button type="button" class="next" id="q-again">Reset this deck →</button></div></div>`;
+    $("q-again").addEventListener("click", resetDeck);
+    $("q-again").focus();
+  }
+  function resetDeck(){
+    inCat().forEach(i => mastered.delete(i)); saveMastered();
+    queue = []; curIdx = -1; newQuestion();
+  }
+  $("q-reset").addEventListener("click", () => { resetDeck(); syncProgress(); });
   $("q-opts").addEventListener("click", e => {
     const b = e.target.closest(".opt"); if (!b || answered) return;
     answered = true; total++;
     const pos = Number(b.dataset.pos), ok = pos === answer;
-    if (ok) { right++; streak++; } else streak = 0;
+    if (ok) { right++; streak++; mastered.add(curIdx); saveMastered(); } else streak = 0;
     document.querySelectorAll(".opt").forEach((o, i) => {
       o.disabled = true;
       if (i === answer) o.classList.add("correct");
@@ -324,6 +360,7 @@
     $("sc-right").textContent = right; $("sc-total").textContent = total; $("sc-streak").textContent = streak;
     const pct = total ? Math.round(right / total * 100) : 0;
     $("sc-pct").textContent = total ? pct + "%" : ""; $("acc-bar").style.width = pct + "%";
+    syncProgress();
     const item = BANK[curIdx];
     $("q-verdict").innerHTML = `<div class="verdict ${ok ? "good" : "bad"}">
       <div class="verdict-h"><span class="badge">${ok ? "✓" : "✕"}</span>${ok ? "Correct" : "Not quite"}</div>
