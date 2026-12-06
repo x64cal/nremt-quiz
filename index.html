@@ -101,6 +101,37 @@
   .mrow .k{font-family:var(--mono);font-weight:600;color:var(--amber);min-width:34px;font-size:1.05rem}
   .mrow .v b{color:var(--ink)}
   .mrow .v{color:var(--dim)}
+  /* study mode: search + collapsible sections + compact cards */
+  .stools{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+  .ssearch{flex:1 1 220px;appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 .98rem var(--disp);padding:11px 14px 11px 38px;border-radius:12px;outline:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238aa0ab' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:17px;background-position:12px center}
+  .ssearch:focus{border-color:var(--cyan)}
+  .stoggle{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--dim);font:600 .72rem var(--mono);text-transform:uppercase;letter-spacing:.04em;padding:9px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  .stoggle:hover{color:var(--cyan);border-color:var(--cyan)}
+  .scount{font-family:var(--mono);font-size:.78rem;color:var(--dim);margin:-4px 0 12px}
+  .ssec{border:1px solid var(--line);border-radius:15px;background:var(--panel);overflow:hidden}
+  .ssec + .ssec{margin-top:10px}
+  .ssec > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px;font-family:var(--mono);font-size:.84rem;text-transform:uppercase;letter-spacing:.07em;user-select:none}
+  .ssec > summary::-webkit-details-marker{display:none}
+  .ssec > summary .dot{width:10px;height:10px;border-radius:50%;flex:none}
+  .ssec > summary .num{margin-left:auto;color:var(--dim);font-size:.75rem}
+  .ssec > summary .chev{color:var(--dim);transition:transform .2s;font-size:.8rem}
+  .ssec[open] > summary .chev{transform:rotate(90deg)}
+  .ssec[open] > summary{border-bottom:1px solid var(--line)}
+  .sbody{display:flex;flex-direction:column}
+  .sq{border-top:1px solid var(--line)}
+  .sq:first-child{border-top:0}
+  .sq > summary{list-style:none;cursor:pointer;padding:12px 16px 12px 18px;display:block;position:relative}
+  .sq > summary::-webkit-details-marker{display:none}
+  .sq > summary:hover{background:var(--panel2)}
+  .sq .qq{font-weight:600;font-size:.98rem;line-height:1.4;margin:0 0 5px;padding-right:22px}
+  .sq .aa{color:var(--lime);font-size:.93rem;font-weight:500;margin:0;display:flex;gap:7px}
+  .sq > summary::after{content:"+";position:absolute;right:16px;top:12px;color:var(--dim);font-family:var(--mono);font-size:1rem}
+  .sq[open] > summary::after{content:"\2212"}
+  .sq .more{padding:0 16px 14px 18px}
+  .sq .more .why{font-size:.93rem;color:var(--dim)}
+  .sq .more .tip{margin-top:10px}
+  mark{background:rgba(245,180,69,.3);color:inherit;border-radius:3px;padding:0 1px}
+  .sempty{color:var(--dim);text-align:center;padding:30px 10px;font-size:.95rem}
   footer{margin-top:44px;text-align:center;font-family:var(--mono);font-size:.78rem;color:var(--dim);line-height:1.7}
   footer a{color:var(--cyan)}
   .disclaimer{margin-top:10px;font-size:.72rem}
@@ -146,7 +177,12 @@
   </section>
 
   <section id="study" hidden>
-    <div class="studylist" id="study-list"></div>
+    <div class="stools">
+      <input type="search" class="ssearch" id="s-search" placeholder="Search questions and answers" autocomplete="off" aria-label="Search questions and answers">
+      <button type="button" class="stoggle" id="s-toggle">Open all</button>
+    </div>
+    <p class="scount" id="s-count"></p>
+    <div id="study-list"></div>
   </section>
 
   <section id="memory" hidden>
@@ -634,18 +670,50 @@
     $("q-next").focus();
   });
 
+  // Study mode: one collapsible section per topic, compact question cards that
+  // open to show the why, and a search box that filters as you type.
+  const stripTags = s => String(s).replace(/<[^>]*>/g, "");
+  const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  function hl(html, term){
+    if (!term) return html;
+    const re = new RegExp("(" + escRe(term) + ")", "gi");
+    return html.split(/(<[^>]*>)/).map(p => p.startsWith("<") ? p : p.replace(re, "<mark>$1</mark>")).join("");
+  }
   function buildStudy(){
-    const pool = inCat();
+    const term = ($("s-search").value || "").trim();
+    const t = term.toLowerCase();
+    const pool = inCat().filter(i => {
+      if (!t) return true;
+      const it = BANK[i];
+      return [it.q, it.opts[it.a], stripTags(it.why), stripTags(it.tip || ""), ...(it.alt || [])].join(" ").toLowerCase().includes(t);
+    });
     const order = cat === "all" ? Object.keys(DOMAIN) : [cat];
+    const openAll = !!t || cat !== "all";
     let html = "";
     for (const c of order) {
       const items = pool.filter(i => BANK[i].cat === c); if (!items.length) continue;
       const cc = DOMAIN[c].color;
-      html += `<div class="shead" style="color:${cc}"><span class="dot" style="background:${cc}"></span>${DOMAIN[c].name}</div>`;
-      html += items.map(i => { const it = BANK[i]; return `<div class="scard" style="border-left-color:${cc}"><p class="q">${it.q}</p><p class="ans"><span>✓</span>${it.opts[it.a]}</p><p class="why">${it.why}</p>${tipHTML(it.tip)}</div>`; }).join("");
+      html += `<details class="ssec"${openAll ? " open" : ""}><summary style="color:${cc}"><span class="dot" style="background:${cc}"></span>${DOMAIN[c].name}<span class="num">${items.length}</span><span class="chev">▶</span></summary><div class="sbody">`;
+      html += items.map(i => { const it = BANK[i]; return `<details class="sq"><summary><p class="qq">${hl(it.q, term)}</p><p class="aa"><span>✓</span><span>${hl(it.opts[it.a], term)}</span></p></summary><div class="more"><p class="why">${hl(it.why, term)}</p>${tipHTML(it.tip)}</div></details>`; }).join("");
+      html += `</div></details>`;
     }
-    $("study-list").innerHTML = html;
+    $("study-list").innerHTML = html || `<div class="sempty">Nothing matches “${term.replace(/[<>&]/g, "")}”. Try a different word.</div>`;
+    $("s-count").textContent = t ? `${pool.length} match${pool.length === 1 ? "" : "es"}` : `${pool.length} questions · tap a topic to open it, tap a question for the why`;
+    syncToggle();
   }
+  function syncToggle(){
+    const secs = [...document.querySelectorAll("#study-list .ssec")];
+    $("s-toggle").textContent = secs.length && secs.every(s => s.open) ? "Close all" : "Open all";
+  }
+  $("s-search").addEventListener("input", buildStudy);
+  $("s-toggle").addEventListener("click", () => {
+    const secs = [...document.querySelectorAll("#study-list .ssec")];
+    const open = !secs.every(s => s.open);
+    secs.forEach(s => s.open = open);
+    syncToggle();
+  });
+  $("study-list").addEventListener("toggle", e => { if (e.target.classList && e.target.classList.contains("ssec")) syncToggle(); }, true);
+
 
   function buildMemory(){
     $("mem-list").innerHTML = MNEMONICS.map(m => `<div class="mcard">
